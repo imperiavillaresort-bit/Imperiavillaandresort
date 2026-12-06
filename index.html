@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Imperia Villa &amp; Resort | Website Coming Soon</title>
+  <meta name="description" content="Imperia Villa & Resort is open and welcoming guests. Our new website is coming soon to Ansal Aravali Retreat, Gurugram.">
+  <style>
+    :root {
+      --forest: #143b2a;
+      --deep: #0c2a1e;
+      --cream: #f5f1e8;
+      --gold: #c7a76a
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--forest);
+      color: var(--cream);
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .topbar {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      left: 0;
+      padding: 40px 7%;
+      position: absolute;
+      right: 0;
+      top: 0;
+      z-index: 2
+    }
+
+    .brand {
+      display: block;
+      height: 135px;
+      overflow: visible;
+      width: 220px;
+    }
+
+    .brand img {
+      display: block;
+      height: 240px;
+      max-width: none;
+      object-fit: contain;
+      transform: translate(180px, -75px);
+      width: 240px;
+    }
+
+    .top-contact {
+      align-items: center;
+      background: var(--cream);
+      color: var(--forest);
+      display: flex;
+      font-size: 15px;
+      font-weight: 700;
+      gap: 4px;
+      letter-spacing: .04em;
+      padding: 15px 18px
+    }
+
+    .arrow {
+      color: var(--gold);
+      font-size: 18px;
+      margin-left: 7px;
+      vertical-align: -2px
+    }
+
+    .coming-hero {
+      height: 100svh;
+      min-height: 680px;
+      overflow: hidden;
+      position: relative
+    }
+
+    .hero-image {
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      animation: hero-zoom 5s ease-in-out infinite alternate;
+      opacity: 0;
+      position: absolute;
+      transition: opacity 700ms ease-in-out;
+      width: 100%
+    }
+
+    .hero-image.active {
+      opacity: 1
+    }
+
+    @keyframes hero-zoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    .hero-shade {
+      background: linear-gradient(90deg, rgba(7, 28, 20, .82), rgba(7, 28, 20, .12) 78%), linear-gradient(0deg, rgba(7, 28, 20, .65), transparent 55%);
+      inset: 0;
+      position: absolute
+    }
+
+    .hero-copy {
+      bottom: 14vh;
+      left: 10vw;
+      max-width: 700px;
+      position: absolute
+    }
+
+    .kicker {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: .24em;
+      margin: 0 0 24px;
+      text-transform: uppercase
+    }
+
+    h1,
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      letter-spacing: -.07em;
+      line-height: .9;
+      margin: 0
+    }
+
+    h1 {
+      font-size: clamp(62px, 8.3vw, 128px)
+    }
+
+    h1 em,
+    h2 em {
+      color: #e4c889;
+      font-style: italic
+    }
+
+    .hero-intro {
+      color: rgba(245, 241, 232, .86);
+      font-size: 15px;
+      line-height: 1.7;
+      margin: 30px 0 32px;
+      max-width: 405px
+    }
+
+    .hero-actions {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px
+    }
+
+    .hero-link {
+      border-bottom: 1px solid var(--gold);
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: .17em;
+      padding-bottom: 9px;
+      text-transform: uppercase
+    }
+
+    .hero-phone {
+      background: rgba(245, 241, 232, .96);
+      color: var(--forest);
+      display: flex;
+      flex-direction: column;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      padding: 13px 18px 14px
+    }
+
+    .hero-phone span {
+      color: #9e7942;
+      font-size: 8px;
+      font-weight: 400;
+      letter-spacing: .18em;
+      margin-bottom: 5px;
+      text-transform: uppercase
+    }
+
+    .hero-note {
+      bottom: 28px;
+      font-size: 10px;
+      left: 5vw;
+      letter-spacing: .2em;
+      opacity: .8;
+      position: absolute;
+      text-transform: uppercase
+    }
+
+    .hero-note span {
+      color: var(--gold);
+      padding: 0 12px
+    }
+
+    .welcome {
+      align-items: center;
+      background: var(--cream);
+      color: var(--forest);
+      display: grid;
+      gap: 8vw;
+      grid-template-columns: .7fr 1.1fr .9fr;
+      min-height: 650px;
+      padding: 100px 8vw
+    }
+
+    .welcome-mark {
+      align-self: start;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      padding-top: 12px
+    }
+
+    .welcome-mark span {
+      display: block;
+      font-size: 32px;
+      letter-spacing: .08em
+    }
+
+    .welcome-mark i {
+      color: var(--forest);
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      font-style: normal;
+      letter-spacing: .27em;
+      margin-top: 8px
+    }
+
+    .welcome-copy {
+      max-width: 470px
+    }
+
+    .welcome-copy .kicker {
+      color: #9e7942
+    }
+
+    h2 {
+      font-size: clamp(48px, 6vw, 86px)
+    }
+
+    .welcome-copy>p:not(.kicker) {
+      color: #56625a;
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 28px 0 38px;
+      max-width: 410px
+    }
+
+    .contact-grid {
+      border-top: 1px solid rgba(20, 59, 42, .22);
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1fr 1.2fr;
+      padding-top: 22px
+    }
+
+    .contact-grid a,
+    .contact-grid address {
+      color: var(--forest);
+      font-size: 13px;
+      font-style: normal;
+      line-height: 1.65
+    }
+
+    .contact-grid span {
+      color: #9e7942;
+      display: block;
+      font-size: 9px;
+      letter-spacing: .15em;
+      margin-bottom: 7px;
+      text-transform: uppercase
+    }
+
+    .contact-grid .arrow {
+      display: inline;
+      font-size: 15px;
+      margin-left: 7px;
+      vertical-align: -2px
+    }
+
+    .welcome-photo {
+      height: 510px;
+      overflow: hidden
+    }
+
+    .welcome-photo img {
+      height: 100%;
+      object-fit: cover;
+      width: 100%
+    }
+
+    .site-footer {
+      align-items: center;
+      background: var(--deep);
+      display: grid;
+      gap: 16px;
+      grid-template-columns: auto 1fr auto;
+      padding: 8px 5vw 6px
+    }
+
+    .site-footer img {
+      height: 90px;
+      object-fit: contain;
+      transform: scale(1.55);
+      transform-origin: left center;
+      width: 190px
+    }
+
+    .site-footer span {
+      color: rgba(245, 241, 232, .65);
+      font-family: Georgia, serif;
+      font-size: 20px
+    }
+
+    .site-footer a {
+      border-bottom: 1px solid var(--gold);
+      font-size: 10px;
+      letter-spacing: .14em;
+      padding-bottom: 7px;
+      text-transform: uppercase
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(245, 241, 232, .16);
+      color: rgba(245, 241, 232, .5);
+      font-size: 9px;
+      grid-column: 1 / -1;
+      letter-spacing: .16em;
+      padding-top: 10px;
+      text-align: center;
+      text-transform: uppercase
+    }
+
+    @media(max-width:800px) {
+      .topbar {
+        padding: 14px 7vw
+      }
+
+      .brand {
+        height: 115px;
+        width: 170px
+      }
+
+      .brand img {
+        height: 205px;
+        transform: translate(-15px, -48px);
+        width: 205px
+      }
+
+      .top-contact {
+        font-size: 12px;
+        padding: 12px 13px
+      }
+
+      .top-contact .arrow {
+        font-size: 15px
+      }
+
+      .coming-hero {
+        min-height: 680px
+      }
+
+      .hero-copy {
+        bottom: 13vh;
+        left: 8vw;
+        right: 8vw
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(53px, 14vw, 86px)
+      }
+
+      .hero-intro {
+        font-size: 14px;
+        max-width: 330px
+      }
+
+      .hero-note {
+        left: 8vw;
+        font-size: 8px
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 18px;
+        max-width: 280px
+      }
+
+      .hero-link {
+        align-self: flex-start
+      }
+
+      .hero-phone {
+        font-size: 15px
+      }
+
+      .welcome {
+        display: block;
+        padding: 76px 8vw
+      }
+
+      .welcome-mark {
+        margin-bottom: 65px
+      }
+
+      .welcome-copy>p:not(.kicker) {
+        margin-bottom: 32px
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr
+      }
+
+      .welcome-photo {
+        height: 390px;
+        margin-top: 62px
+      }
+
+      .site-footer {
+        align-items: start;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px
+      }
+
+      .site-footer img {
+        height: 65px;
+        transform: scale(1.3);
+        transform-origin: left center;
+        width: 140px
+      }
+
+      .site-footer span {
+        align-self: center;
+        font-size: 12px
+      }
+
+      .site-footer a {
+        width: 100%
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header class="topbar"><a class="brand" href="#top" aria-label="Imperia Villa & Resort home"><img
+          src="images/imperia-white.png" alt="Imperia Villa & Resort"></a><a class="top-contact"
+        href="https://wa.me/919319310623?text=Hello%20Imperia%2C%20I%20would%20like%20to%20make%20an%20enquiry.">+91 93193 10623 <span class="arrow">↗</span></a></header>
+    <section class="coming-hero" id="top" aria-labelledby="coming-title"><img class="hero-image active"
+        src="images/villa-lawn.jpeg" alt="The lawn and villa at Imperia">
+      <img class="hero-image" src="images/villa-lawn.jpeg" alt="The lawn and villa at Imperia">
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="kicker" style="margin-left: 80px;">The villa is open · The website is being built</p>
+        <h1 id="coming-title">Something beautiful<br><em>is on its way.</em></h1>
+        <p class="hero-intro">Imperia Villa &amp; Resort is already welcoming guests in the Aravalli hills. We are putting the finishing touches on our new website.</p>
+        <div class="hero-actions"><a class="hero-link" href="#contact">Stay in the loop <span
+              class="arrow">↗</span></a><a class="hero-phone" href="https://wa.me/919319310623?text=Hello%20Imperia%2C%20I%20would%20like%20to%20make%20an%20enquiry."><span>Message us on WhatsApp
+              enquiries</span>+91 93193 10623</a></div>
+      </div>
+      <div class="hero-note">Gurugram <span>•</span> Haryana <span>•</span> Now welcoming guests</div>
+    </section>
+    <section class="welcome" id="contact">
+      <div class="welcome-photo welcome-photo-left"><img src="images/villa-front.jpeg" alt="Imperia villa exterior"></div>
+      <div class="welcome-copy">
+        <p class="kicker">Our doors are open</p>
+        <h2>A little more<br><em>room to breathe.</em></h2>
+        <p>Set amongst the green edge of the Aravallis, Imperia will offer space to pause, reconnect and celebrate. We
+          look forward to welcoming you.</p>
+        <div class="contact-grid"><a href="https://wa.me/919319310623?text=Hello%20Imperia%2C%20I%20would%20like%20to%20make%20an%20enquiry."><span>Reservations &amp; enquiries</span>+91 93193 10623
+            <span class="arrow">↗</span></a>
+          <address><span>Find us</span>B-24, Imperia Villa &amp; Resort,<br>Ansal Aravali Retreat,<br>Near Pathways
+            World School,<br>Gurugram 122102</address>
+        </div>
+      </div>
+      <div class="welcome-photo"><img src="images/pool.jpeg" alt="Poolside at Imperia"></div>
+    </section>
+  <footer class="site-footer"><img src="images/imperia-white.png" alt="Imperia Villa & Resort"><span><p style="text-align: center;">Where escapes
+        become experiences.</p></span><a href="https://wa.me/919319310623?text=Hello%20Imperia%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Enquire now <span class="arrow">↗</span></a><small class="footer-bottom">Website by Kinetix Solutions</small></footer>
+  </main>
+  <script>
+    const heroImages = document.querySelectorAll('.hero-image');
+    const heroSlides = [
+      ['images/villa-lawn.jpeg', 'The lawn and villa at Imperia'],
+      ['images/img-1153.jpg', 'Imperia resort view'],
+      ['images/img-1157.jpg', 'Imperia outdoor space'],
+      ['images/villa-front.jpeg', 'Imperia villa exterior'],
+      ['images/pool.jpeg', 'Imperia poolside'],
+      ['images/garden.jpeg', 'Imperia gardens'],
+      ['images/veranda.jpeg', 'Imperia veranda']
+    ];
+    let heroSlideIndex = 0;
+    let activeHeroImage = 0;
+    setInterval(() => {
+      const nextHeroImage = activeHeroImage === 0 ? 1 : 0;
+      heroSlideIndex = (heroSlideIndex + 1) % heroSlides.length;
+      heroImages[nextHeroImage].src = heroSlides[heroSlideIndex][0];
+      heroImages[nextHeroImage].alt = heroSlides[heroSlideIndex][1];
+      heroImages[nextHeroImage].classList.add('active');
+      heroImages[activeHeroImage].classList.remove('active');
+      activeHeroImage = nextHeroImage;
+    }, 5000);
+  </script>
+</body>
+
+</html>
