@@ -27,6 +27,7 @@
       background: var(--forest);
       color: var(--cream);
       margin: 0;
+      overflow-x: hidden;
       font-family: Arial, Helvetica, sans-serif
     }
 
@@ -414,7 +415,7 @@
 
       .welcome {
         display: block;
-        padding: 76px 8vw
+        padding: 48px 7vw 58px
       }
 
       .welcome-mark {
@@ -431,21 +432,30 @@
 
       .welcome-photo {
         height: 390px;
-        margin-top: 62px
+        margin-top: 0
+      }
+
+      .welcome-photo-left {
+        margin-bottom: 48px
+      }
+
+      .welcome-photo:not(.welcome-photo-left) {
+        margin-top: 56px
       }
 
       .site-footer {
         align-items: start;
         display: flex;
         flex-wrap: wrap;
-        gap: 10px
+        gap: 10px;
+        padding: 10px 7vw 8px
       }
 
       .site-footer img {
-        height: 65px;
-        transform: scale(1.3);
+        height: 70px;
+        transform: scale(1.6);
         transform-origin: left center;
-        width: 140px
+        width: 150px
       }
 
       .site-footer span {
