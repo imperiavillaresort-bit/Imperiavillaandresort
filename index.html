@@ -512,11 +512,16 @@
     setInterval(() => {
       const nextHeroImage = activeHeroImage === 0 ? 1 : 0;
       heroSlideIndex = (heroSlideIndex + 1) % heroSlides.length;
-      heroImages[nextHeroImage].src = heroSlides[heroSlideIndex][0];
-      heroImages[nextHeroImage].alt = heroSlides[heroSlideIndex][1];
-      heroImages[nextHeroImage].classList.add('active');
-      heroImages[activeHeroImage].classList.remove('active');
-      activeHeroImage = nextHeroImage;
+      const nextSlide = heroSlides[heroSlideIndex];
+      const preloadedImage = new Image();
+      preloadedImage.onload = () => {
+        heroImages[nextHeroImage].src = nextSlide[0];
+        heroImages[nextHeroImage].alt = nextSlide[1];
+        heroImages[nextHeroImage].classList.add('active');
+        heroImages[activeHeroImage].classList.remove('active');
+        activeHeroImage = nextHeroImage;
+      };
+      preloadedImage.src = nextSlide[0];
     }, 5000);
   </script>
 </body>
